@@ -1,0 +1,82 @@
+Folder PATH listing for volume OS
+Volume serial number is 244F-1C83
+C:.
+¦   folder_structure.txt
+¦   
++---analytics
+¦   +---Housing Analytics
+¦           builder.png
+¦           executive.png
+¦           location.png
+¦           Market.png
+¦           property details.png
+¦           welcome.png
+¦           
++---ml
+¦   +---Bangalore House Prediction
+¦   ¦       Bangalore house prediction.png
+¦   ¦       Details.png
+¦   ¦       
+¦   +---Capstone Project
+¦   ¦       World War .png
+¦   ¦       ww details.png
+¦   ¦       
+¦   +---Iphone Sales Predictions
+¦   ¦       Apple Phone Prediction.png
+¦   ¦       Iphone purchase Prediction.png
+¦   ¦       
+¦   +---Sales
+¦           Sales Segmentaiton Details.png
+¦           Sales Segmentaiton.png
+¦           
++---powerbi
+    +---Hearing Wellness
+    ¦       age Group.png
+    ¦       Health Impact.png
+    ¦       Survery.png
+    ¦       
+    +---India General Election 2024
+    ¦       Constiutency.png
+    ¦       Details.png
+    ¦       INDIA.png
+    ¦       Landing Page.png
+    ¦       NDA.png
+    ¦       Other.png
+    ¦       Overview.png
+    ¦       Political.png
+    ¦       State.png
+    ¦       
+    +---Sales Performance
+    ¦       Customer Analysis.png
+    ¦       Drill Through Page.png
+    ¦       Overview.png
+    ¦       product .png
+    ¦       Sales Performance Home page .png
+    ¦       Segments.png
+    ¦       Trend Executive Summary.png
+    ¦       
+    +---Super Store
+    ¦       Super Store .png
+    ¦       Super Store with Slicer.png
+    ¦       
+    +---Uber
+    ¦       Cancellation.png
+    ¦       executive.png
+    ¦       Home.png
+    ¦       Ratings.png
+    ¦       Revenue.png
+    ¦       Vehicle type.png
+    ¦       
+    +---VPW
+    ¦       OverView.png
+    ¦       Production.png
+    ¦       TAT.png
+    ¦       Trend.png
+    ¦       
+    +---VPW Audits
+            AUdits.png
+            Auto Update Dashbord.png
+            Feedback.png
+            Interactive  Dashbarod.png
+            Processed Volume.png
+            

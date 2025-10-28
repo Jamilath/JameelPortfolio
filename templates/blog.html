@@ -1,0 +1,752 @@
+{% extends 'base.html' %}
+{% block title %}Blog - Mohammed Jameel{% endblock %}
+{% block content %}
+<style>
+    /* Thomson Reuters Color Palette */
+    :root {
+        --tr-orange: #FF8000;
+        --tr-white: #FFFFFF;
+        --tr-wild-sand: #F7F7F7;
+        --tr-tundora: #444444;
+        --tr-emperor: #555555;
+        --tr-dove-gray: #666666;
+        --tr-silver: #CCCCCC;
+        --tr-mercury: #E9E9E9;
+    }
+
+    /* Reset & Base */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+        font-size: 16px;
+        color: var(--tr-emperor);
+        line-height: 1.6;
+    }
+
+    /* Container */
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    /* Page Header */
+    .page-header {
+        background: var(--tr-white);
+        padding: 100px 0 80px;
+        text-align: center;
+    }
+
+    .page-eyebrow {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--tr-orange);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    .page-title {
+        font-size: 64px;
+        font-weight: 700;
+        color: var(--tr-tundora);
+        line-height: 1.1;
+        margin-bottom: 25px;
+    }
+
+    .page-subtitle {
+        font-size: 20px;
+        color: var(--tr-dove-gray);
+        line-height: 1.6;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    /* Section Styles */
+    .section {
+        padding: 80px 0;
+    }
+
+    .section-white {
+        background: var(--tr-white);
+    }
+
+    .section-gray {
+        background: var(--tr-wild-sand);
+        border-top: 1px solid var(--tr-mercury);
+        border-bottom: 1px solid var(--tr-mercury);
+    }
+
+    /* Blog Grid */
+    .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+    }
+
+    /* Featured Post */
+    .featured-post {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        background: var(--tr-white);
+        border: 1px solid var(--tr-mercury);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .featured-post:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        transform: translateY(-5px);
+        border-color: var(--tr-orange);
+    }
+
+    .featured-badge {
+        display: inline-block;
+        padding: 6px 16px;
+        background: var(--tr-orange);
+        color: var(--tr-white);
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    /* Blog Card */
+    .blog-card {
+        background: var(--tr-white);
+        border: 1px solid var(--tr-mercury);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .blog-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--tr-orange);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .blog-image {
+        width: 100%;
+        height: 200px;
+        background: var(--tr-wild-sand);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 64px;
+        border-bottom: 1px solid var(--tr-mercury);
+        transition: background 0.3s ease;
+    }
+
+    .blog-card:hover .blog-image {
+        background: linear-gradient(135deg, rgba(255, 128, 0, 0.1), rgba(255, 128, 0, 0.05));
+    }
+
+    .featured-post .blog-image {
+        height: 100%;
+        min-height: 400px;
+    }
+
+    .blog-content {
+        padding: 30px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .blog-meta {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        font-size: 13px;
+        color: var(--tr-dove-gray);
+        font-weight: 600;
+    }
+
+    .blog-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .blog-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--tr-tundora);
+        line-height: 1.4;
+        margin-bottom: 15px;
+    }
+
+    .featured-post .blog-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .blog-excerpt {
+        color: var(--tr-emperor);
+        line-height: 1.7;
+        margin-bottom: 20px;
+        font-size: 15px;
+        flex: 1;
+    }
+
+    .blog-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .blog-tag {
+        padding: 6px 14px;
+        background: var(--tr-white);
+        border: 1px solid var(--tr-mercury);
+        border-radius: 15px;
+        font-size: 12px;
+        color: var(--tr-emperor);
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .blog-tag:hover {
+        border-color: var(--tr-orange);
+        color: var(--tr-orange);
+    }
+
+    .read-more {
+        color: var(--tr-orange);
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.3s ease;
+        font-size: 14px;
+    }
+
+    .read-more:hover {
+        color: #E67300;
+        gap: 10px;
+    }
+
+    /* Newsletter Section */
+    .newsletter-section {
+        background: var(--tr-white);
+        padding: 80px 0;
+        text-align: center;
+    }
+
+    .newsletter-title {
+        font-size: 42px;
+        font-weight: 700;
+        color: var(--tr-tundora);
+        margin-bottom: 15px;
+    }
+
+    .newsletter-description {
+        font-size: 18px;
+        color: var(--tr-dove-gray);
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .newsletter-form {
+        max-width: 500px;
+        margin: 0 auto;
+        display: flex;
+        gap: 10px;
+    }
+
+    .newsletter-input {
+        flex: 1;
+        padding: 16px 20px;
+        border: 2px solid var(--tr-mercury);
+        border-radius: 6px;
+        font-size: 16px;
+        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+        color: var(--tr-tundora);
+        transition: all 0.3s ease;
+    }
+
+    .newsletter-input:focus {
+        outline: none;
+        border-color: var(--tr-orange);
+    }
+
+    .newsletter-button {
+        padding: 16px 32px;
+        font-size: 16px;
+        font-weight: 600;
+        background: var(--tr-orange);
+        color: var(--tr-white);
+        border: 2px solid var(--tr-orange);
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    }
+
+    .newsletter-button:hover {
+        background: #E67300;
+        box-shadow: 0 4px 12px rgba(255, 128, 0, 0.3);
+        transform: translateY(-2px);
+    }
+
+    /* Topics Section */
+    .topics-section {
+        background: var(--tr-wild-sand);
+        padding: 80px 0;
+        border-top: 1px solid var(--tr-mercury);
+        border-bottom: 1px solid var(--tr-mercury);
+    }
+
+    .topics-title {
+        font-size: 42px;
+        font-weight: 700;
+        color: var(--tr-tundora);
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .topics-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .topic-badge {
+        padding: 12px 24px;
+        background: var(--tr-white);
+        border: 1px solid var(--tr-mercury);
+        border-radius: 25px;
+        font-size: 14px;
+        color: var(--tr-emperor);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .topic-badge:hover {
+        border-color: var(--tr-orange);
+        color: var(--tr-orange);
+        box-shadow: 0 4px 12px rgba(255, 128, 0, 0.15);
+        transform: translateY(-3px);
+    }
+
+    .topic-count {
+        color: var(--tr-silver);
+        font-weight: 400;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .container {
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .page-header {
+            padding: 80px 0 60px;
+        }
+
+        .page-title {
+            font-size: 40px;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+        }
+
+        .blog-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .featured-post {
+            grid-template-columns: 1fr;
+        }
+
+        .featured-post .blog-image {
+            min-height: 250px;
+        }
+
+        .featured-post .blog-title {
+            font-size: 24px;
+        }
+
+        .newsletter-form {
+            flex-direction: column;
+        }
+
+        .newsletter-button {
+            width: 100%;
+        }
+
+        .newsletter-title {
+            font-size: 32px;
+        }
+
+        .topics-title {
+            font-size: 32px;
+        }
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <div class="page-eyebrow">INSIGHTS & ARTICLES</div>
+        <h1 class="page-title">Data Science Blog</h1>
+        <p class="page-subtitle">Sharing knowledge, experiences, and best practices in data science, AI, and analytics</p>
+    </div>
+</div>
+
+<!-- Blog Grid Section -->
+<div class="section section-gray">
+    <div class="container">
+        <div class="blog-grid">
+            <!-- Featured Blog Post -->
+            <div class="featured-post">
+                <div class="blog-image">🚀</div>
+                <div class="blog-content">
+                    <span class="featured-badge">⭐ Featured Article</span>
+                    <h3 class="blog-title">Transforming Business Intelligence with AI-Powered Dashboards at Thomson Reuters</h3>
+                    <div class="blog-meta">
+                        <span>📅 October 2024</span>
+                        <span>⏱️ 8 min read</span>
+                        <span>👁️ 1.2K views</span>
+                    </div>
+                    <p class="blog-excerpt">
+                        A deep dive into how we leveraged Power BI, Python, and machine learning to create intelligent dashboards that process 200K+ records with 99% accuracy. Learn about the challenges we faced, solutions we implemented, and the 50% reduction in operational errors we achieved through automation and AI integration.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">Power BI</span>
+                        <span class="blog-tag">AI</span>
+                        <span class="blog-tag">Automation</span>
+                        <span class="blog-tag">Case Study</span>
+                    </div>
+                    <a href="#" class="read-more">Read Full Article →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 1 -->
+            <div class="blog-card">
+                <div class="blog-image">🤖</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 September 2024</span>
+                        <span>⏱️ 6 min read</span>
+                    </div>
+                    <h3 class="blog-title">Machine Learning in Production: Lessons from Real-World Deployments</h3>
+                    <p class="blog-excerpt">
+                        Practical insights from deploying ML models in enterprise environments, including Random Forest for house price prediction (R²=0.995) and SVM for classification tasks.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">Machine Learning</span>
+                        <span class="blog-tag">Python</span>
+                        <span class="blog-tag">Deployment</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 2 -->
+            <div class="blog-card">
+                <div class="blog-image">📊</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 August 2024</span>
+                        <span>⏱️ 5 min read</span>
+                    </div>
+                    <h3 class="blog-title">Building Enterprise-Grade Power BI Dashboards: Best Practices</h3>
+                    <p class="blog-excerpt">
+                        A comprehensive guide to creating scalable, maintainable Power BI dashboards that deliver actionable insights. From DAX optimization to data modeling.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">Power BI</span>
+                        <span class="blog-tag">DAX</span>
+                        <span class="blog-tag">Best Practices</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 3 -->
+            <div class="blog-card">
+                <div class="blog-image">🔍</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 July 2024</span>
+                        <span>⏱️ 7 min read</span>
+                    </div>
+                    <h3 class="blog-title">Feature Engineering Techniques That Improved My ML Model Accuracy by 15%</h3>
+                    <p class="blog-excerpt">
+                        Practical feature engineering strategies applied to real datasets, including handling missing values, encoding categorical variables, and creating interaction features.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">Feature Engineering</span>
+                        <span class="blog-tag">ML</span>
+                        <span class="blog-tag">Tutorial</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 4 -->
+            <div class="blog-card">
+                <div class="blog-image">⚡</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 June 2024</span>
+                        <span>⏱️ 4 min read</span>
+                    </div>
+                    <h3 class="blog-title">Automating Data Workflows with Python and Alteryx</h3>
+                    <p class="blog-excerpt">
+                        How I automated repetitive data processing tasks, reducing manual effort by 80% and eliminating human errors through intelligent workflow design.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">Automation</span>
+                        <span class="blog-tag">Python</span>
+                        <span class="blog-tag">Alteryx</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 5 -->
+            <div class="blog-card">
+                <div class="blog-image">🎯</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 May 2024</span>
+                        <span>⏱️ 6 min read</span>
+                    </div>
+                    <h3 class="blog-title">Understanding Random Forest: From Theory to 0.995 R² Score</h3>
+                    <p class="blog-excerpt">
+                        Breaking down the Random Forest algorithm with practical examples from my house price prediction project, including hyperparameter tuning and cross-validation.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">Random Forest</span>
+                        <span class="blog-tag">Theory</span>
+                        <span class="blog-tag">Practice</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 6 -->
+            <div class="blog-card">
+                <div class="blog-image">💡</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 April 2024</span>
+                        <span>⏱️ 5 min read</span>
+                    </div>
+                    <h3 class="blog-title">SQL Query Optimization: Techniques That Saved Hours of Processing Time</h3>
+                    <p class="blog-excerpt">
+                        Essential SQL optimization techniques learned from processing millions of records at Thomson Reuters, including indexing strategies and query refactoring.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">SQL</span>
+                        <span class="blog-tag">Optimization</span>
+                        <span class="blog-tag">Performance</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 7 -->
+            <div class="blog-card">
+                <div class="blog-image">🧠</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 March 2024</span>
+                        <span>⏱️ 8 min read</span>
+                    </div>
+                    <h3 class="blog-title">Support Vector Machines Explained: Forest Fire Classification Case Study</h3>
+                    <p class="blog-excerpt">
+                        A practical guide to SVM implementation with real-world examples from my forest fire classification project achieving 92% accuracy through kernel optimization.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">SVM</span>
+                        <span class="blog-tag">Classification</span>
+                        <span class="blog-tag">Tutorial</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 8 -->
+            <div class="blog-card">
+                <div class="blog-image">📈</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 February 2024</span>
+                        <span>⏱️ 6 min read</span>
+                    </div>
+                    <h3 class="blog-title">Data Visualization Best Practices: Making Dashboards That Tell Stories</h3>
+                    <p class="blog-excerpt">
+                        Design principles and techniques for creating compelling data visualizations that drive decision-making, learned from building dashboards tracking ₹20M ACV.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">Visualization</span>
+                        <span class="blog-tag">Dashboard Design</span>
+                        <span class="blog-tag">UX</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 9 -->
+            <div class="blog-card">
+                <div class="blog-image">🔐</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 January 2024</span>
+                        <span>⏱️ 5 min read</span>
+                    </div>
+                    <h3 class="blog-title">Data Quality & Validation: Achieving 99.9% Accuracy in Production</h3>
+                    <p class="blog-excerpt">
+                        Strategies for maintaining data quality in large-scale systems, including validation rules, error detection algorithms, and automated quality checks.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">Data Quality</span>
+                        <span class="blog-tag">Validation</span>
+                        <span class="blog-tag">Best Practices</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 10 -->
+            <div class="blog-card">
+                <div class="blog-image">🌐</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 December 2023</span>
+                        <span>⏱️ 7 min read</span>
+                    </div>
+                    <h3 class="blog-title">Integrating AI into Legacy Systems: A Practical Approach</h3>
+                    <p class="blog-excerpt">
+                        Real-world experiences integrating Microsoft Copilot and AI tools into established workflows at Thomson Reuters, improving efficiency by 20%.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">AI Integration</span>
+                        <span class="blog-tag">Legacy Systems</span>
+                        <span class="blog-tag">Case Study</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 11 -->
+            <div class="blog-card">
+                <div class="blog-image">📊</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 November 2023</span>
+                        <span>⏱️ 6 min read</span>
+                    </div>
+                    <h3 class="blog-title">ETL Pipeline Design: From Raw Data to Actionable Insights</h3>
+                    <p class="blog-excerpt">
+                        Building robust ETL pipelines that handle 200K+ records efficiently, including error handling, logging, and performance optimization strategies.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">ETL</span>
+                        <span class="blog-tag">Data Engineering</span>
+                        <span class="blog-tag">Architecture</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Blog Post 12 -->
+            <div class="blog-card">
+                <div class="blog-image">🎓</div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📅 October 2023</span>
+                        <span>⏱️ 5 min read</span>
+                    </div>
+                    <h3 class="blog-title">My Journey to Master's in Data Science: Key Learnings and Career Impact</h3>
+                    <p class="blog-excerpt">
+                        Reflections on completing my Master's in Data Science, how it transformed my approach to problem-solving, and practical applications in my daily work.
+                    </p>
+                    <div class="blog-tags">
+                        <span class="blog-tag">Career</span>
+                        <span class="blog-tag">Education</span>
+                        <span class="blog-tag">Personal</span>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Newsletter Section -->
+<div class="newsletter-section">
+    <div class="container">
+        <h2 class="newsletter-title">Stay Updated</h2>
+        <p class="newsletter-description">
+            Subscribe to get notified about new articles, tutorials, and data science insights
+        </p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Newsletter feature coming soon!');">
+            <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+            <button type="submit" class="newsletter-button">Subscribe</button>
+        </form>
+    </div>
+</div>
+
+<!-- Topics Section -->
+<div class="topics-section">
+    <div class="container">
+        <h2 class="topics-title">Popular Topics</h2>
+        <div class="topics-grid">
+            <span class="topic-badge">Machine Learning <span class="topic-count">(8)</span></span>
+            <span class="topic-badge">Power BI <span class="topic-count">(6)</span></span>
+            <span class="topic-badge">Python <span class="topic-count">(10)</span></span>
+            <span class="topic-badge">SQL <span class="topic-count">(5)</span></span>
+            <span class="topic-badge">Data Visualization <span class="topic-count">(7)</span></span>
+            <span class="topic-badge">Automation <span class="topic-count">(4)</span></span>
+            <span class="topic-badge">AI Integration <span class="topic-count">(3)</span></span>
+            <span class="topic-badge">Case Studies <span class="topic-count">(5)</span></span>
+            <span class="topic-badge">Best Practices <span class="topic-count">(9)</span></span>
+            <span class="topic-badge">Career Advice <span class="topic-count">(2)</span></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Read more link interaction
+    document.querySelectorAll('.read-more').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Full blog article coming soon! Stay tuned for in-depth technical content.');
+        });
+    });
+
+    // Topic badge interaction
+    document.querySelectorAll('.topic-badge').forEach(badge => {
+        badge.addEventListener('click', () => {
+            alert('Topic filtering feature coming soon!');
+        });
+    });
+</script>
+
+{% endblock %}

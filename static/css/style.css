@@ -1,0 +1,82 @@
+body { 
+    font-family: 'Segoe UI', sans-serif; 
+    background: linear-gradient(to bottom, #f0f4ff, #e0e7ff); /* Soft AI blue gradient */
+}
+h1, h2 { 
+    color: #4b0082; /* Indigo for Gen AI feel */
+    text-align: center; 
+    padding: 20px; 
+    text-shadow: 1px 1px 3px rgba(75,0,130,0.2);
+}
+.container { 
+    max-width: 1000px; 
+    margin: auto; 
+    padding: 30px; 
+    box-shadow: 0 4px 20px rgba(75,0,130,0.15); /* AI purple glow shadow */
+    border-radius: 15px;
+    background: white;
+    animation: fadeIn 1s ease-in;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    max-width: 500px; 
+    margin: auto; 
+}
+input, textarea { 
+    padding: 12px; 
+    border: 1px solid #4b0082; 
+    border-radius: 8px; 
+    transition: border-color 0.3s, box-shadow 0.3s; 
+}
+input:focus, textarea:focus { 
+    border-color: #007bff; 
+    box-shadow: 0 0 8px rgba(0,123,255,0.4); /* Blue AI glow */
+}
+button { 
+    padding: 12px; 
+    background: linear-gradient(135deg, #4b0082, #007bff); 
+    color: white !important; /* Ensure text is visible */
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    transition: transform 0.3s, box-shadow 0.3s; 
+    display: inline-block !important; /* Force visibility */
+    opacity: 1 !important; /* Ensure not hidden */
+    visibility: visible !important; /* Explicitly visible */
+}
+button:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 6px 12px rgba(75,0,130,0.3);
+}
+a.btn-primary { 
+    background: linear-gradient(135deg, #4b0082, #007bff); 
+    color: white !important; 
+    padding: 12px 24px; 
+    text-decoration: none; 
+    border-radius: 8px; 
+    display: inline-block !important; 
+    opacity: 1 !important; 
+    visibility: visible !important; 
+    transition: transform 0.3s;
+}
+a.btn-primary:hover { transform: scale(1.05); color: white; }
+ul { list-style-type: none; padding: 0; }
+ul li { 
+    background: #f8f9fa; 
+    margin: 15px 0; 
+    padding: 20px; 
+    border-radius: 10px; 
+    border-left: 5px solid #007bff; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+    transition: transform 0.3s;
+}
+ul li:hover { transform: scale(1.02); }
+.project-link { color: #4b0082; font-weight: bold; }
+.project-link:hover { text-decoration: underline; color: #007bff; }
+.cert-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.cert-badge { background: linear-gradient(135deg, #007bff, #4b0082); color: white; padding: 8px 15px; border-radius: 25px; font-size: 1em; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+img { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 15px rgba(75,0,130,0.2); transition: transform 0.3s; }
+img:hover { transform: scale(1.05); }
